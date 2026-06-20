@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selamat Ulang Tahun 🎂</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFF8F3;
+    --pink:#F4C9D8;
+    --pink-deep:#E8A9C2;
+    --lavender:#D8CDEF;
+    --sage:#BFD8C8;
+    --ink:#5B4B49;
+    --ink-soft:#8a7672;
+    --white:#FFFFFF;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html,body{
+    width:100%;
+    min-height:100%;
+    font-family:'Quicksand', sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    overflow-x:hidden;
+  }
+
+  .screen{
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    padding:24px;
+  }
+
+  .hidden{display:none !important;}
+
+  /* ---------- decorative blobs (shared ambient bg) ---------- */
+  .blob{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(2px);
+    opacity:0.55;
+    z-index:0;
+  }
+
+  /* ================= SCREEN 1 : WELCOME ================= */
+  #screen-welcome .blob-a{ width:220px;height:220px; background:var(--pink); top:-60px; left:-60px;}
+  #screen-welcome .blob-b{ width:160px;height:160px; background:var(--sage); bottom:-40px; right:-40px;}
+  #screen-welcome .blob-c{ width:120px;height:120px; background:var(--lavender); top:60%; left:78%;}
+
+  .welcome-card{
+    position:relative;
+    z-index:1;
+    text-align:center;
+    max-width:480px;
+    animation: floatIn 1.1s ease both;
+  }
+
+  .eyebrow{
+    font-size:0.85rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:10px;
+    font-weight:600;
+  }
+
+  .welcome-title{
+    font-family:'Caveat', cursive;
+    font-size:3.4rem;
+    line-height:1.15;
+    color:var(--ink);
+    font-weight:700;
+  }
+
+  .welcome-sub{
+    margin-top:14px;
+    font-size:1.05rem;
+    color:var(--ink-soft);
+  }
+
+  .balloon-row{
+    margin-top:28px;
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    font-size:2rem;
+  }
+  .balloon-row span{
+    display:inline-block;
+    animation: bob 3s ease-in-out infinite;
+  }
+  .balloon-row span:nth-child(2){animation-delay:0.4s;}
+  .balloon-row span:nth-child(3){animation-delay:0.8s;}
+  .balloon-row span:nth-child(4){animation-delay:1.2s;}
+
+  .btn-primary{
+    margin-top:34px;
+    background:var(--pink-deep);
+    color:var(--white);
+    border:none;
+    padding:14px 36px;
+    border-radius:999px;
+    font-family:'Quicksand', sans-serif;
+    font-weight:700;
+    font-size:1rem;
+    letter-spacing:0.02em;
+    cursor:pointer;
+    box-shadow:0 8px 20px rgba(232,169,194,0.45);
+    transition:transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 12px 26px rgba(232,169,194,0.55); }
+  .btn-primary:focus-visible{ outline:3px solid var(--lavender); outline-offset:3px; }
+
+  @keyframes floatIn{
+    from{ opacity:0; transform:translateY(18px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+  @keyframes bob{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-10px); }
+  }
+
+  /* ================= SCREEN 2 : NAME INPUT ================= */
+  #screen-name .blob-a{ width:200px;height:200px; background:var(--lavender); top:-50px; right:-60px;}
+  #screen-name .blob-b{ width:160px;height:160px; background:var(--pink); bottom:-50px; left:-50px;}
+
+  .name-card{
+    position:relative;
+    z-index:1;
+    text-align:center;
+    max-width:460px;
+    width:100%;
+    animation: floatIn 0.9s ease both;
+  }
+
+  .name-title{
+    font-family:'Caveat', cursive;
+    font-size:2.6rem;
+    font-weight:700;
+    margin-bottom:6px;
+  }
+
+  .name-sub{
+    color:var(--ink-soft);
+    margin-bottom:26px;
+    font-size:0.98rem;
+  }
+
+  .name-input{
+    width:100%;
+    padding:16px 20px;
+    border-radius:16px;
+    border:2px solid var(--pink);
+    background:var(--white);
+    font-family:'Quicksand', sans-serif;
+    font-size:1.1rem;
+    color:var(--ink);
+    text-align:center;
+    outline:none;
+    transition:border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .name-input::placeholder{ color:#c9b9b6; }
+  .name-input:focus{
+    border-color:var(--pink-deep);
+    box-shadow:0 0 0 4px rgba(244,201,216,0.4);
+  }
+
+  .name-hint{
+    margin-top:10px;
+    min-height:18px;
+    font-size:0.85rem;
+    color:var(--pink-deep);
+    font-weight:600;
+  }
+
+  /* ================= SCREEN 3 : MAIN ================= */
+  #screen-main{
+    align-items:flex-start;
+    padding-top:60px;
+    padding-bottom:60px;
+  }
+  #screen-main .blob-a{ width:240px;height:240px; background:var(--sage); top:-70px; left:-70px;}
+  #screen-main .blob-b{ width:200px;height:200px; background:var(--lavender); bottom:-60px; right:-60px;}
+  #screen-main .blob-c{ width:140px;height:140px; background:var(--pink); top:40%; right:-50px;}
+
+  .main-wrap{
+    position:relative;
+    z-index:1;
+    max-width:560px;
+    width:100%;
+    margin:0 auto;
+    text-align:center;
+  }
+
+  .greeting-eyebrow{
+    font-size:0.8rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    font-weight:600;
+  }
+
+  .greeting-title{
+    font-family:'Caveat', cursive;
+    font-size:2.6rem;
+    font-weight:700;
+    margin-top:8px;
+    line-height:1.25;
+  }
+  .greeting-title .name-highlight{
+    color:var(--pink-deep);
+  }
+
+  .greeting-text{
+    margin-top:14px;
+    font-size:1.05rem;
+    color:var(--ink-soft);
+    line-height:1.6;
+  }
+
+  /* ---- Card ucapan ---- */
+  .card-ucapan{
+    margin:34px auto 0;
+    max-width:420px;
+    background:var(--white);
+    border-radius:22px;
+    padding:30px 28px;
+    box-shadow:0 16px 40px rgba(91,75,73,0.12);
+    position:relative;
+    border:1px solid rgba(244,201,216,0.6);
+  }
+  .card-ucapan::before{
+    content:"❀";
+    position:absolute;
+    top:-16px;
+    left:50%;
+    transform:translateX(-50%);
+    background:var(--sage);
+    color:var(--white);
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1rem;
+  }
+  .card-ucapan p{
+    font-family:'Caveat', cursive;
+    font-size:1.5rem;
+    line-height:1.5;
+    color:var(--ink);
+  }
+  .card-ucapan .signature{
+    margin-top:14px;
+    font-family:'Quicksand', sans-serif;
+    font-size:0.85rem;
+    color:var(--ink-soft);
+    letter-spacing:0.05em;
+  }
+
+  /* ---- Kue & lilin (signature element) ---- */
+  .cake-zone{
+    margin:42px auto 8px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  .cake-instruction{
+    font-size:0.9rem;
+    color:var(--ink-soft);
+    margin-bottom:18px;
+  }
+
+  .cake{
+    position:relative;
+    width:220px;
+    cursor:pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .flame{
+    width:10px;
+    height:16px;
+    background:radial-gradient(circle at 50% 30%, #FFE9A8, #F4A23A 70%, #E8722B);
+    border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+    margin:0 auto;
+    position:relative;
+    z-index:2;
+    animation: flicker 0.9s ease-in-out infinite alternate;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    transform-origin:bottom center;
+  }
+  @keyframes flicker{
+    from{ transform:scale(1) rotate(-2deg); opacity:1; }
+    to{ transform:scale(1.12) rotate(2deg); opacity:0.85; }
+  }
+  .flame.out{
+    opacity:0;
+    transform:scale(0.2) translateY(6px);
+  }
+
+  .candle{
+    width:8px;
+    height:30px;
+    background:repeating-linear-gradient(45deg, var(--pink-deep), var(--pink-deep) 6px, var(--white) 6px, var(--white) 12px);
+    margin:0 auto;
+    border-radius:2px;
+    position:relative;
+    z-index:1;
+  }
+
+  .candles-row{
+    display:flex;
+    justify-content:center;
+    gap:22px;
+    margin-bottom:-4px;
+  }
+  .candle-unit{ text-align:center; }
+
+  .cake-tiers{ position:relative; z-index:1; }
+
+  .tier{
+    width:100%;
+    border-radius:14px 14px 10px 10px;
+    position:relative;
+    box-shadow: inset 0 -6px 0 rgba(0,0,0,0.04);
+  }
+  .tier-top{
+    height:46px;
+    background:var(--pink);
+    margin-top:6px;
+  }
+  .tier-bottom{
+    height:64px;
+    background:var(--sage);
+    margin-top:-4px;
+    border-radius:10px 10px 16px 16px;
+  }
+  .drip{
+    position:absolute;
+    top:-8px; left:0; right:0;
+    height:16px;
+    background:
+      radial-gradient(circle at 10% 0, var(--cream) 60%, transparent 61%) 0 0/20px 16px repeat-x,
+      var(--pink);
+    border-radius:0 0 10px 10px;
+  }
+  .plate{
+    height:10px;
+    background:var(--ink-soft);
+    opacity:0.25;
+    border-radius:50%;
+    margin-top:4px;
+    transform:scaleX(1.1);
+  }
+
+  .blow-hint{
+    margin-top:18px;
+    font-size:0.85rem;
+    color:var(--pink-deep);
+    font-weight:600;
+    min-height:20px;
+  }
+
+  /* confetti */
+  .confetti-piece{
+    position:fixed;
+    top:-10px;
+    width:8px;
+    height:14px;
+    opacity:0.9;
+    z-index:50;
+    pointer-events:none;
+    border-radius:2px;
+  }
+
+  /* ---- Music control ---- */
+  .music-zone{
+    margin-top:40px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+  }
+
+  .music-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:var(--lavender);
+    color:var(--ink);
+    border:none;
+    padding:13px 28px;
+    border-radius:999px;
+    font-family:'Quicksand', sans-serif;
+    font-weight:700;
+    font-size:0.95rem;
+    cursor:pointer;
+    box-shadow:0 8px 20px rgba(216,205,239,0.55);
+    transition:transform 0.2s ease;
+  }
+  .music-btn:hover{ transform:translateY(-2px); }
+  .music-btn:focus-visible{ outline:3px solid var(--pink-deep); outline-offset:3px; }
+
+  .music-note{
+    font-size:1.1rem;
+    display:inline-block;
+  }
+  .music-note.spin{ animation: spin 1.6s linear infinite; }
+  @keyframes spin{ from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+
+  .music-hint{
+    font-size:0.78rem;
+    color:var(--ink-soft);
+  }
+
+  footer.site-footer{
+    margin-top:50px;
+    font-size:0.8rem;
+    color:var(--ink-soft);
+    text-align:center;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; }
+  }
+
+  @media (max-width:480px){
+    .welcome-title{ font-size:2.6rem; }
+    .greeting-title{ font-size:2.1rem; }
+    .card-ucapan p{ font-size:1.3rem; }
+    .cake{ width:180px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ===================== SCREEN 1: WELCOME ===================== -->
+  <section class="screen" id="screen-welcome">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="blob blob-c"></div>
+    <div class="welcome-card">
+      <div class="eyebrow">Sebuah kejutan kecil untukmu</div>
+      <h1 class="welcome-title">Selamat datang<br>di website ini</h1>
+      <p class="welcome-sub">Ada sesuatu yang istimewa menunggu di dalam.</p>
+      <div class="balloon-row" aria-hidden="true">
+        <span>🎈</span><span>🎈</span><span>🎈</span><span>🎈</span>
+      </div>
+      <button class="btn-primary" id="btn-to-name">Buka Kejutannya</button>
+    </div>
+  </section>
+
+  <!-- ===================== SCREEN 2: NAME INPUT ===================== -->
+  <section class="screen hidden" id="screen-name">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="name-card">
+      <h2 class="name-title">Sebelum lanjut...</h2>
+      <p class="name-sub">Boleh kenalan dulu? Ucapannya akan dibuat khusus untukmu.</p>
+      <input
+        type="text"
+        id="name-input"
+        class="name-input"
+        placeholder="Tulis namamu disini"
+        maxlength="30"
+        autocomplete="off"
+      >
+      <div class="name-hint" id="name-hint"></div>
+      <button class="btn-primary" id="btn-to-main">Lanjutkan</button>
+    </div>
+  </section>
+
+  <!-- ===================== SCREEN 3: MAIN ===================== -->
+  <section class="screen hidden" id="screen-main">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="blob blob-c"></div>
+
+    <div class="main-wrap">
+      <div class="greeting-eyebrow">Untukmu, hari ini</div>
+      <h1 class="greeting-title">Hallo <span class="name-highlight" id="name-output">Bintang</span>,<br>Selamat Ulang Tahun yang ke-10! 🎉</h1>
+      <p class="greeting-text">Semoga panjang umur, sehat selalu, dan setiap harimu dipenuhi hal-hal baik.</p>
+
+      <!-- Kartu Ucapan -->
+      <div class="card-ucapan">
+        <p id="card-text">Di hari spesialmu, semoga semua harapan baikmu perlahan menjadi nyata. Tetap jadi pribadi yang hangat dan bahagia, ya. 🌸</p>
+        <div class="signature">— dengan cinta, untukmu</div>
+      </div>
+
+      <!-- Kue Ulang Tahun -->
+      <div class="cake-zone">
+        <p class="cake-instruction">Tiup lilinnya dengan mengetuk kuenya ✨</p>
+        <div class="cake" id="cake" role="button" tabindex="0" aria-label="Tiup lilin kue ulang tahun">
+          <div class="candles-row">
+            <div class="candle-unit">
+              <div class="flame" data-flame></div>
+              <div class="candle"></div>
+            </div>
+            <div class="candle-unit">
+              <div class="flame" data-flame></div>
+              <div class="candle"></div>
+            </div>
+            <div class="candle-unit">
+              <div class="flame" data-flame></div>
+              <div class="candle"></div>
+            </div>
+          </div>
+          <div class="cake-tiers">
+            <div class="tier tier-top">
+              <div class="drip"></div>
+            </div>
+            <div class="tier tier-bottom"></div>
+          </div>
+          <div class="plate"></div>
+        </div>
+        <p class="blow-hint" id="blow-hint">&nbsp;</p>
+      </div>
+
+      <!-- Musik -->
+      <div class="music-zone">
+        <button class="music-btn" id="btn-music">
+          <span class="music-note" id="music-note">🎵</span>
+          <span id="music-label">Putar Lagu Ulang Tahun</span>
+        </button>
+        <span class="music-hint">Ganti file di bawah dengan audio favoritmu</span>
+        <!--
+          Letakkan file musikmu di folder yang sama dengan nama "birthday-song.mp3",
+          atau ubah src di bawah ini sesuai nama file kamu.
+        -->
+        <audio id="birthday-audio" src="happy-birthday-471481 (2).mp3" preload="auto" loop></audio>
+      </div>
+
+      <footer class="site-footer">Dibuat dengan ❀ khusus untuk hari spesialmu</footer>
+    </div>
+  </section>
+
+<script>
+  // ---------- Navigasi antar layar ----------
+  const screenWelcome = document.getElementById('screen-welcome');
+  const screenName = document.getElementById('screen-name');
+  const screenMain = document.getElementById('screen-main');
+
+  const btnToName = document.getElementById('btn-to-name');
+  const btnToMain = document.getElementById('btn-to-main');
+  const nameInput = document.getElementById('name-input');
+  const nameHint = document.getElementById('name-hint');
+  const nameOutput = document.getElementById('name-output');
+
+  function showScreen(el){
+    [screenWelcome, screenName, screenMain].forEach(s => s.classList.add('hidden'));
+    el.classList.remove('hidden');
+    window.scrollTo({top:0, behavior:'instant'});
+  }
+
+  btnToName.addEventListener('click', () => {
+    showScreen(screenName);
+    setTimeout(() => nameInput.focus(), 200);
+  });
+
+  function goToMain(){
+    const val = nameInput.value.trim();
+    if(!val){
+      nameHint.textContent = 'Tulis namamu dulu, ya 🙂';
+      nameInput.focus();
+      return;
+    }
+    nameOutput.textContent = val;
+    showScreen(screenMain);
+  }
+
+  btnToMain.addEventListener('click', goToMain);
+  nameInput.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter') goToMain();
+  });
+  nameInput.addEventListener('input', () => { nameHint.textContent = ''; });
+
+  // ---------- Tiup lilin + confetti ----------
+  const cake = document.getElementById('cake');
+  const flames = document.querySelectorAll('[data-flame]');
+  const blowHint = document.getElementById('blow-hint');
+  let blown = false;
+
+  function blowCandles(){
+    if(blown) return;
+    blown = true;
+    flames.forEach((f, i) => {
+      setTimeout(() => f.classList.add('out'), i * 120);
+    });
+    blowHint.textContent = 'Permohonanmu sudah dikirim ke langit ✨';
+    launchConfetti();
+  }
+
+  function relightCandles(){
+    blown = false;
+    flames.forEach(f => f.classList.remove('out'));
+    blowHint.innerHTML = '&nbsp;';
+  }
+
+  cake.addEventListener('click', () => {
+    if(blown){
+      relightCandles();
+    } else {
+      blowCandles();
+    }
+  });
+  cake.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter' || e.key === ' '){
+      e.preventDefault();
+      cake.click();
+    }
+  });
+
+  function launchConfetti(){
+    const colors = ['#F4C9D8', '#D8CDEF', '#BFD8C8', '#E8A9C2', '#FFE9A8'];
+    const count = 60;
+    for(let i = 0; i < count; i++){
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      piece.style.left = Math.random() * 100 + 'vw';
+      piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+      piece.style.transform = `rotate(${Math.random() * 360}deg)`;
+      const duration = 2.2 + Math.random() * 1.6;
+      const delay = Math.random() * 0.4;
+      piece.style.animation = `confettiFall ${duration}s ease-in ${delay}s forwards`;
+      document.body.appendChild(piece);
+      setTimeout(() => piece.remove(), (duration + delay) * 1000 + 200);
+    }
+  }
+
+  // keyframes confetti (ditambahkan via JS agar file tetap satu blok rapi)
+  const styleSheet = document.createElement('style');
+  styleSheet.textContent = `
+    @keyframes confettiFall{
+      to{
+        transform: translateY(105vh) rotate(540deg);
+        opacity:0.3;
+      }
+    }
+  `;
+  document.head.appendChild(styleSheet);
+
+  // ---------- Musik ----------
+  const audio = document.getElementById('birthday-audio');
+  const btnMusic = document.getElementById('btn-music');
+  const musicNote = document.getElementById('music-note');
+  const musicLabel = document.getElementById('music-label');
+  let isPlaying = false;
+
+  btnMusic.addEventListener('click', () => {
+    if(!isPlaying){
+      audio.play().then(() => {
+        isPlaying = true;
+        musicNote.classList.add('spin');
+        musicLabel.textContent = 'Pause Musik';
+      }).catch(() => {
+        musicLabel.textContent = 'File musik belum ditemukan';
+      });
+    } else {
+      audio.pause();
+      isPlaying = false;
+      musicNote.classList.remove('spin');
+      musicLabel.textContent = 'Putar Lagu Ulang Tahun';
+    }
+  });
+</script>
+
+</body>
+</html>
